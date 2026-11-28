@@ -1,146 +1,466 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Denny Sugianto · Software Engineer</title>
-<meta name="description" content="Software Engineer building high-traffic APIs and integration systems in Go for large-scale e-commerce.">
-<meta property="og:title" content="Denny Sugianto · Software Engineer">
-<meta property="og:description" content="Go, distributed systems and production reliability. Currently at Shopee International.">
+<meta name="description" content="Denny Sugianto — Software Engineer building high-traffic Go systems for e-commerce at Shopee.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#FBFAF7; --text:#2A2F36; --muted:#7A828C; --head:#14213D; --accent:#0E7C86; --link:#5B21B6;
-  --chip:#E3F2F7; --chip-text:#0B6B75; --rule:#E4E2DC;
-  --serif:"Fraunces",Georgia,"Times New Roman",serif;
-  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#0E131B; --text:#D5DBE2; --muted:#8893A0; --head:#F4F1EA; --accent:#4FD1DC; --link:#B9A2FA;
-    --chip:#15303A; --chip-text:#8BE0E8; --rule:#222B37;
+  :root {
+    --bg: #0a0a0f;
+    --bg-soft: #101018;
+    --card: #14141d;
+    --border: #262636;
+    --text: #e8e8f0;
+    --muted: #9a9aad;
+    --accent: #00e5a0;
+    --accent-dim: rgba(0, 229, 160, 0.12);
+    --mono: 'JetBrains Mono', monospace;
+    --display: 'Space Grotesk', sans-serif;
+    --body: 'Inter', sans-serif;
   }
-}
-:root[data-theme="dark"]{
-  --bg:#0E131B; --text:#D5DBE2; --muted:#8893A0; --head:#F4F1EA; --accent:#4FD1DC; --link:#B9A2FA;
-  --chip:#15303A; --chip-text:#8BE0E8; --rule:#222B37;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-.wrap{max-width:760px;margin:0 auto;padding:0 28px}
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--body);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  ::selection { background: var(--accent); color: #0a0a0f; }
 
-.top{display:flex;justify-content:space-between;align-items:center;padding:28px 0}
-.mark{font-family:var(--serif);font-size:18px;color:var(--head);letter-spacing:.01em}
-#theme{background:none;border:0;color:var(--muted);cursor:pointer;font-size:18px;padding:4px 8px;border-radius:8px;transition:color .2s}
-#theme:hover{color:var(--accent)}
+  /* ---------- Ambient background ---------- */
+  .noise::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.035;
+    z-index: 1;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .glow {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(120px);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .glow-1 { width: 600px; height: 600px; background: rgba(0,229,160,0.07); top: -200px; right: -150px; }
+  .glow-2 { width: 500px; height: 500px; background: rgba(80,120,255,0.06); bottom: -150px; left: -150px; }
 
-.hero{padding:72px 0 56px;animation:rise .8s ease both}
-.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);font-weight:600;margin:0 0 22px}
-h1{font-family:var(--serif);font-weight:400;font-size:clamp(42px,8vw,72px);line-height:1.05;letter-spacing:-.02em;color:var(--head);margin:0 0 28px}
-.lead{font-size:19px;line-height:1.75;color:var(--text);max-width:600px;margin:0 0 34px}
-.lead em{font-family:var(--serif);font-style:italic;color:var(--head)}
-.links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 26px;font-size:14px}
-.links a{color:var(--head);border-bottom:1px solid var(--rule);padding-bottom:2px;transition:border-color .2s,color .2s}
-.links a:hover{color:var(--accent);border-color:var(--accent)}
-.links .cta{background:var(--head);color:var(--bg);border:0;padding:10px 20px;border-radius:999px;font-weight:500;transition:opacity .2s}
-.links .cta:hover{opacity:.85;color:var(--bg)}
-.loc{margin-top:26px;font-size:13px;color:var(--muted)}
+  /* ---------- Layout ---------- */
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 32px; position: relative; z-index: 2; }
+  section { padding: 96px 0; position: relative; }
 
-section{display:grid;grid-template-columns:150px 1fr;gap:12px 32px;padding:40px 0;border-top:1px solid var(--rule);animation:rise .8s ease both}
-h2{margin:6px 0 0;font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--muted)}
+  /* ---------- Nav ---------- */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    backdrop-filter: blur(16px);
+    background: rgba(10,10,15,0.7);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s;
+  }
+  nav.scrolled { border-bottom-color: var(--border); }
+  .nav-inner {
+    max-width: 1100px; margin: 0 auto; padding: 18px 32px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .logo { font-family: var(--display); font-weight: 700; font-size: 18px; color: var(--text); text-decoration: none; }
+  .logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500;
+    font-family: var(--mono); transition: color 0.2s; position: relative;
+  }
+  .nav-links a::before {
+    content: attr(data-num);
+    color: var(--accent); font-size: 10px; margin-right: 4px;
+  }
+  .nav-links a:hover { color: var(--text); }
 
-.item{display:grid;grid-template-columns:1fr auto;gap:2px 20px;padding:0 0 26px}
-.item:last-child{padding-bottom:0}
-.item h3{margin:0;font-family:var(--serif);font-weight:500;font-size:20px;color:var(--head);line-height:1.35}
-.date{font-size:13px;color:var(--muted);padding-top:5px;white-space:nowrap}
-.item p{grid-column:1/-1;margin:4px 0 0;color:var(--muted);font-size:15px}
-.item .tag{display:inline-block;margin-left:10px;vertical-align:middle;background:var(--chip);color:var(--chip-text);font-family:var(--sans);font-size:11px;font-weight:500;padding:2px 10px;border-radius:999px;letter-spacing:.02em}
+  /* ---------- Hero ---------- */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding-top: 80px;
+  }
+  .hero-status {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--mono); font-size: 13px; color: var(--accent);
+    border: 1px solid var(--accent); border-radius: 99px;
+    padding: 6px 16px; margin-bottom: 32px;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero-status .dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--accent);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(0,229,160,0.4); }
+    50% { box-shadow: 0 0 0 6px rgba(0,229,160,0); }
+  }
+  .hero h1 {
+    font-family: var(--display);
+    font-size: clamp(48px, 8vw, 88px);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    animation: fadeUp 0.8s ease 0.1s both;
+  }
+  .hero h1 .accent { color: var(--accent); }
+  .hero-role {
+    font-family: var(--display);
+    font-size: clamp(22px, 3.5vw, 34px);
+    color: var(--muted);
+    margin-top: 12px;
+    font-weight: 500;
+    animation: fadeUp 0.8s ease 0.2s both;
+  }
+  .hero-role em { color: var(--text); font-style: normal; }
+  .hero-desc {
+    max-width: 620px;
+    margin-top: 28px;
+    font-size: 17px;
+    color: var(--muted);
+    animation: fadeUp 0.8s ease 0.3s both;
+  }
+  .hero-desc strong { color: var(--text); font-weight: 600; }
+  .hero-desc .go { color: var(--accent); font-weight: 600; }
+  .hero-cta { display: flex; gap: 16px; margin-top: 44px; animation: fadeUp 0.8s ease 0.4s both; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--mono); font-size: 14px; font-weight: 500;
+    padding: 14px 28px; border-radius: 8px;
+    text-decoration: none; transition: all 0.25s;
+  }
+  .btn-primary {
+    background: var(--accent); color: #0a0a0f;
+  }
+  .btn-primary:hover { background: #00ffae; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,229,160,0.25); }
+  .btn-outline {
+    border: 1px solid var(--border); color: var(--text);
+    background: transparent;
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+  .hero-location {
+    margin-top: 56px;
+    font-family: var(--mono); font-size: 13px; color: var(--muted);
+    display: flex; align-items: center; gap: 8px;
+    animation: fadeUp 0.8s ease 0.5s both;
+  }
+  .scroll-hint {
+    position: absolute; bottom: 40px; left: 50%;
+    transform: translateX(-50%);
+    color: var(--muted); font-family: var(--mono); font-size: 11px;
+    letter-spacing: 2px; text-transform: uppercase;
+    animation: fadeUp 0.8s ease 0.8s both, bounce 2s infinite 1.5s;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
 
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{background:var(--chip);color:var(--chip-text);padding:6px 14px;border-radius:999px;font-size:13px;font-weight:500}
+  /* ---------- Section headers ---------- */
+  .section-head { margin-bottom: 64px; display: flex; align-items: baseline; gap: 16px; }
+  .section-num { font-family: var(--mono); color: var(--accent); font-size: 16px; }
+  .section-title {
+    font-family: var(--display);
+    font-size: clamp(30px, 5vw, 44px);
+    font-weight: 700; letter-spacing: -0.02em;
+  }
+  .section-line { flex: 1; height: 1px; background: var(--border); min-width: 40px; }
 
-footer{border-top:1px solid var(--rule);margin-top:20px;padding:36px 0 64px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13px;color:var(--muted)}
-footer a:hover{color:var(--accent)}
+  /* ---------- Reveal on scroll ---------- */
+  .reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
 
-@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto}}
-@media (max-width:640px){
-  section{grid-template-columns:1fr;gap:18px}
-  .hero{padding:44px 0 40px}
-  .lead{font-size:17px}
-}
-@media print{#theme{display:none}}
+  /* ---------- Experience ---------- */
+  .timeline { position: relative; padding-left: 36px; }
+  .timeline::before {
+    content: ''; position: absolute; left: 8px; top: 8px; bottom: 8px;
+    width: 1px; background: var(--border);
+  }
+  .timeline-item { position: relative; padding-bottom: 56px; }
+  .timeline-item:last-child { padding-bottom: 0; }
+  .timeline-item::before {
+    content: ''; position: absolute; left: -32px; top: 8px;
+    width: 9px; height: 9px; border-radius: 50%;
+    background: var(--bg); border: 2px solid var(--accent);
+    transition: background 0.3s;
+  }
+  .timeline-item:hover::before { background: var(--accent); }
+  .exp-date { font-family: var(--mono); font-size: 13px; color: var(--accent); margin-bottom: 6px; }
+  .exp-role { font-family: var(--display); font-size: 24px; font-weight: 600; }
+  .exp-company { color: var(--muted); font-size: 15px; margin-top: 2px; }
+  .exp-desc { color: var(--muted); margin-top: 12px; max-width: 640px; font-size: 15px; }
+
+  /* ---------- Projects ---------- */
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+  .project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 32px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s;
+  }
+  .project-card::after {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(600px circle at var(--mx, 50%) var(--my, 50%), rgba(0,229,160,0.06), transparent 40%);
+    opacity: 0; transition: opacity 0.3s;
+    pointer-events: none;
+  }
+  .project-card:hover { transform: translateY(-6px); border-color: rgba(0,229,160,0.35); }
+  .project-card:hover::after { opacity: 1; }
+  .project-icon {
+    font-family: var(--mono); font-size: 12px; color: var(--accent);
+    border: 1px solid var(--border); border-radius: 8px;
+    padding: 6px 10px; display: inline-block; margin-bottom: 20px;
+    background: var(--bg-soft);
+  }
+  .project-title { font-family: var(--display); font-size: 20px; font-weight: 600; margin-bottom: 10px; }
+  .project-desc { color: var(--muted); font-size: 14px; }
+  .project-tag {
+    position: absolute; top: 28px; right: 28px;
+    font-family: var(--mono); font-size: 11px; color: var(--muted);
+  }
+
+  /* ---------- Skills ---------- */
+  .skills-grid { display: flex; flex-wrap: wrap; gap: 12px; }
+  .skill-chip {
+    font-family: var(--mono); font-size: 14px;
+    padding: 10px 20px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--muted);
+    background: var(--card);
+    transition: all 0.25s;
+    cursor: default;
+  }
+  .skill-chip:hover {
+    color: var(--accent); border-color: var(--accent);
+    background: var(--accent-dim);
+    transform: translateY(-3px);
+  }
+
+  /* ---------- Contact / Footer ---------- */
+  .contact { text-align: center; padding: 140px 0; }
+  .contact h2 {
+    font-family: var(--display);
+    font-size: clamp(36px, 6vw, 64px);
+    font-weight: 700; letter-spacing: -0.03em; line-height: 1.1;
+  }
+  .contact h2 .accent { color: var(--accent); }
+  .contact p { color: var(--muted); max-width: 480px; margin: 20px auto 40px; }
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 32px 0;
+    text-align: center;
+    font-family: var(--mono); font-size: 13px; color: var(--muted);
+  }
+
+  @media (max-width: 640px) {
+    .nav-links { display: none; }
+    section { padding: 72px 0; }
+    .hero { padding-top: 60px; }
+  }
 </style>
 </head>
-<body>
-<div class="wrap">
+<body class="noise">
+<div class="glow glow-1"></div>
+<div class="glow glow-2"></div>
 
-  <div class="top">
-    <span class="mark">D. E. Sugianto</span>
-    <button id="theme" type="button" aria-label="Toggle dark mode">◐</button>
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#" class="logo">DS<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="#experience" data-num="01.">Experience</a></li>
+      <li><a href="#projects" data-num="02.">Projects</a></li>
+      <li><a href="#skills" data-num="03.">Skills</a></li>
+      <li><a href="#contact" data-num="04.">Contact</a></li>
+    </ul>
   </div>
+</nav>
 
-  <header class="hero">
-    <p class="eyebrow">Software Engineer</p>
-    <h1>Denny Sugianto</h1>
-    <p class="lead">I build high-traffic APIs and integration systems in <em>Go</em> for large-scale e-commerce. 8+ years in, currently at Shopee International / SEA, where I was recognised with the ‘Value Star’ award for engineering ownership.</p>
-    <nav class="links">
-      <a class="cta" href="mailto:dennysugianto1@gmail.com">Get in touch</a>
-      <a href="https://linkedin.com/in/denny-sugianto" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://github.com/sugiantodenny-dev" target="_blank" rel="noopener">GitHub</a>
-    </nav>
-    <p class="loc">Jakarta, Indonesia</p>
-  </header>
-
-  <section id="experience">
-    <h2>Experience</h2>
-    <div>
-      <div class="item"><h3>Shopee International</h3><span class="date">2022 – Present</span><p>Owning the 3PL integrations that power order fulfilment and shipment tracking across ID, SG, MY, TW, PH, VN, TH, BR and beyond.</p></div>
-      <div class="item"><h3>Erloom Digital</h3><span class="date">2019 – 2022</span><p>Built OKR and Workforce Management systems end to end.</p></div>
-      <div class="item"><h3>Auto Schäfer GmbH</h3><span class="date">2018</span><p>Inventory management system.</p></div>
-      <div class="item"><h3>ATJS (Import &amp; Export)</h3><span class="date">2017</span><p>Warehouse and shipment software.</p></div>
+<header class="hero">
+  <div class="container">
+    <div class="hero-status"><span class="dot"></span>Open to opportunities</div>
+    <h1>Denny <span class="accent">Sugianto</span></h1>
+    <div class="hero-role">Software Engineer — <em>Distributed Systems & Architecture</em></div>
+    <p class="hero-desc">
+      I build high-traffic APIs and integration systems for large-scale
+      e-commerce. <strong>8+ years</strong> in, currently at <strong>Shopee International</strong> —
+      recognised with the <strong>'Value Star'</strong> award for engineering ownership.
+    </p>
+    <div class="hero-cta">
+      <a href="https://www.linkedin.com/in/denny-sugianto/" target="_blank" rel="noopener" class="btn btn-primary">
+        Get in touch ↗
+      </a>
+      <a href="https://github.com/sugiantodenny-dev" target="_blank" rel="noopener" class="btn btn-outline">
+        GitHub ↗
+      </a>
     </div>
-  </section>
+    <div class="hero-location">📍 Jakarta, Indonesia · UTC+7</div>
+  </div>
+  <div class="scroll-hint">scroll ↓</div>
+</header>
 
-  <section id="projects">
-    <h2>Projects</h2>
-    <div>
-      <div class="item"><h3>3PL Integration Platform<span class="tag">Shopee</span></h3><p>Connected multiple logistics providers through REST and Kafka events.</p></div>
-      <div class="item"><h3>Legacy-to-Go Migration<span class="tag">Shopee</span></h3><p>Led the move from Python to a Go-based architecture, improving performance and scalability.</p></div>
-      <div class="item"><h3>Tracking Number Deduplication<span class="tag">Shopee</span></h3><p>Guaranteed unique tracking numbers under concurrent load with transactional locking.</p></div>
+<section id="experience">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-num">01.</span>
+      <h2 class="section-title">Where I've worked</h2>
+      <div class="section-line"></div>
     </div>
-  </section>
-
-  <section id="skills">
-    <h2>Skills</h2>
-    <div class="chips">
-      <span class="chip">Go</span><span class="chip">Python</span><span class="chip">PHP</span><span class="chip">Java</span><span class="chip">Rust</span>
-      <span class="chip">gRPC &amp; REST</span><span class="chip">Kafka</span><span class="chip">Microservices</span>
-      <span class="chip">MySQL</span><span class="chip">PostgreSQL</span><span class="chip">MongoDB</span><span class="chip">Redis</span>
-      <span class="chip">Docker</span><span class="chip">GitLab CI/CD</span>
+    <div class="timeline">
+      <div class="timeline-item reveal">
+        <div class="exp-date">2022 — Present</div>
+        <div class="exp-role">Senior Software Engineer</div>
+        <div class="exp-company">Shopee International</div>
+        <p class="exp-desc">Owning the 3PL integrations that power order fulfilment and shipment tracking across ID, SG, MY, TW, PH, VN, TH, BR and beyond.</p>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="exp-date">2019 — 2022</div>
+        <div class="exp-role">Senior Software Engineer</div>
+        <div class="exp-company">Erloom Digital</div>
+        <p class="exp-desc">Built OKR and Workforce Management systems end to end.</p>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="exp-date">2018</div>
+        <div class="exp-role">Software Engineer</div>
+        <div class="exp-company">Auto Schäfer GmbH</div>
+        <p class="exp-desc">Inventory management system.</p>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="exp-date">2017</div>
+        <div class="exp-role">Software Engineer</div>
+        <div class="exp-company">ATJS (Import &amp; Export)</div>
+        <p class="exp-desc">Warehouse and shipment software.</p>
+      </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <footer>
-    <span>© <span id="yr">2026</span> Denny Sugianto</span>
-    <span><a href="mailto:dennysugianto1@gmail.com">Email</a> · <a href="https://linkedin.com/in/denny-sugianto" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/sugiantodenny-dev" target="_blank" rel="noopener">GitHub</a></span>
-  </footer>
+<section id="projects">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-num">02.</span>
+      <h2 class="section-title">Selected Projects</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="projects-grid">
+      <div class="project-card reveal">
+        <span class="project-tag">@ Shopee</span>
+        <span class="project-icon">⚙ gRPC · Kafka</span>
+        <div class="project-title">3PL Integration Platform</div>
+        <p class="project-desc">Connected multiple logistics providers through REST and Kafka events, powering fulfilment across 8+ markets.</p>
+      </div>
+      <div class="project-card reveal">
+        <span class="project-tag">@ Shopee</span>
+        <span class="project-icon">⚙ Go · Python</span>
+        <div class="project-title">Legacy-to-Go Migration</div>
+        <p class="project-desc">Led the move from Python to a Go-based architecture, improving performance and scalability.</p>
+      </div>
+      <div class="project-card reveal">
+        <span class="project-tag">@ Shopee</span>
+        <span class="project-icon">⚙ Concurrency · SQL</span>
+        <div class="project-title">Tracking Number Deduplication</div>
+        <p class="project-desc">Guaranteed unique tracking numbers under concurrent load with transactional locking.</p>
+      </div>
+      <div class="project-card reveal">
+        <span class="project-tag">@ Erloom Digital</span>
+        <span class="project-icon">⚙ Full-stack · SaaS</span>
+        <div class="project-title">OKR &amp; Workforce Management</div>
+        <p class="project-desc">Designed and built OKR and workforce management systems from scratch — end to end, from data model to UI.</p>
+      </div>
+      <div class="project-card reveal">
+        <span class="project-tag">@ Auto Schäfer GmbH</span>
+        <span class="project-icon">⚙ Inventory · ERP</span>
+        <div class="project-title">Inventory Management System</div>
+        <p class="project-desc">Complete inventory management system built from the ground up for an automotive company.</p>
+      </div>
+      <div class="project-card reveal">
+        <span class="project-tag">@ ATJS</span>
+        <span class="project-icon">⚙ Logistics · Import/Export</span>
+        <div class="project-title">Warehouse &amp; Shipment Software</div>
+        <p class="project-desc">Warehouse and shipment software for an import &amp; export business — tracking goods from dock to delivery.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-</div>
+<section id="skills">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-num">03.</span>
+      <h2 class="section-title">Toolbox</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="skills-grid reveal">
+      <span class="skill-chip">Go</span>
+      <span class="skill-chip">Python</span>
+      <span class="skill-chip">PHP</span>
+      <span class="skill-chip">Java</span>
+      <span class="skill-chip">Rust</span>
+      <span class="skill-chip">gRPC &amp; REST</span>
+      <span class="skill-chip">Kafka</span>
+      <span class="skill-chip">Microservices</span>
+      <span class="skill-chip">MySQL</span>
+      <span class="skill-chip">PostgreSQL</span>
+      <span class="skill-chip">MongoDB</span>
+      <span class="skill-chip">Redis</span>
+      <span class="skill-chip">Docker</span>
+      <span class="skill-chip">GitLab CI/CD</span>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="container">
+    <h2 class="reveal">Let's build something<br><span class="accent">at scale.</span></h2>
+    <p class="reveal">My inbox is always open — whether you have a role in mind, a project idea, or just want to talk Go and distributed systems.</p>
+    <a href="https://www.linkedin.com/in/denny-sugianto/" target="_blank" rel="noopener" class="btn btn-primary reveal">Say hello ↗</a>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    Designed &amp; built by Denny Sugianto · Jakarta, Indonesia
+  </div>
+</footer>
+
 <script>
-(function(){
-  document.getElementById('yr').textContent = new Date().getFullYear();
-  var root = document.documentElement;
-  document.getElementById('theme').addEventListener('click', function(){
-    var dark = root.getAttribute('data-theme') === 'dark' ||
-      (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
-    root.setAttribute('data-theme', dark ? 'light' : 'dark');
+  // Nav border on scroll
+  const nav = document.getElementById('nav');
+  addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 40));
+
+  // Reveal on scroll
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => e.isIntersecting && e.target.classList.add('visible'));
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Spotlight hover on project cards
+  document.querySelectorAll('.project-card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
   });
-})();
 </script>
 </body>
 </html>
